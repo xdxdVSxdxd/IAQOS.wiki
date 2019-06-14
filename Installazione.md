@@ -18,6 +18,8 @@ Per quanto riguarda le caratteristiche del server, per assicurare che IAQOS funz
 
 Accendete il vostro server. Se serve, installate il sistema operativo (noi abbiamo usato un Debian nella sua versione più recente, che può essere scaricato [QUI](https://www.debian.org/distrib/)), riavviate e aprite un terminale per accedere alla riga di comando del sistema operativo.
 
+__NOTA Importante__: durante l'installazione vi troverete a creare nomi utente, a scegliere password e credenziali di autenticazione (i vari software, nel loro processo di installazione, vi chiederanno queste informazioni. -**PRENDETE NOTA DI TUTTI QUESTI ELEMENTI**_, perché ci serviranno lungo la procedura di installazione. __NON CONDIVIDETE QUESTI DATI ONLINE__, perché ciò costituirebbe una grave falla di sicurezza.
+
 Per prima cosa, assicuriamoci di avere i software di base nella loro versione più aggiornata.
 
 Dalla riga di comando, eseguite:
@@ -225,5 +227,58 @@ A questo punto ci viene chiesto di scaricare alcuni dataset di esempio, per pote
 * averaged_perceptron_tagger
 
 _(corrispondono alla lettera D)_
+
+# Copiamo di file di IAQOS sul server
+
+A questo punto abbiamo tutto il software di base che ci serve installato sul server.
+
+Possiamo quindi procedere a installare IAQOS.
+
+I file necessari si trovano in [questo repository su GitHub](https://github.com/xdxdVSxdxd/IAQOS).
+
+Sempre dall'utente root, spostarsi nella cartella di iaqos:
+
+`cd /var/www/iaqos.online/html`
+
+e inserire questo comando:
+
+`wget https://github.com/xdxdVSxdxd/IAQOS/archive/master.zip`
+
+Questo comando scaricherà il software di IAQOS (e degli esempi d'utilizzo) sul server.
+
+Eseguito il comando, nella cartella sarà stato salvato il file "master.zip", che contiene tutto il software.
+
+Lo possiamo estrarre dall'archivio con:
+
+`unzip master.zip`
+
+e poi possiamo ripulire un po' le cartelle dai file che non ci servono più e impostare i permessi di accesso sui file in maniera sicura:
+
+`rm master.zip`
+
+`mv IAQOS-master/IAQOS_Engine .`
+
+`chown -R www-data:www-data IAQOS_Engine`
+
+A questo punto non ci rimane che creare il database di IAQOS sul MySQL. Per farlo, è possibile usare lo strumento __phpmyadmin__ che abbiamo installato nei passi precedenti.
+
+Aprire un browser e usarlo per andare sul sito 
+
+`[dominio]/phpmyadmin`
+
+dove [dominio] è il dominio o l'indirizzo IP pubblico associato al vostro server. Per esempio noi usiamo "iaqos.online".
+
+Vi si presenterà una schermata di login. Durante l'installazione di MySQL il software vi avrà chiesto di scegliere almeno un nome utente e una password: inseriteli in questa schermata di login. Per semplicità di esposizione, nel seguito useremo 'admin' come nome utente e '12345' come password, voi usate quelli che avete impostato.
+
+Nella schermata iniziale di phpmyadmin, cliccate sotto l'icona Home (la casetta) proprio sotto la scritta PhpMyAdmin sulla colonna di sinistra. Poi, nella parte destra, sulla barra dei menu, cliccate su __Database__.
+
+In questa sezione, cliccate sul comando "Crea Database". Vi verrà chiesto un nome del database (per esempio 'iaqosdb') e una codifica dei caratteri: dalla lista, andate verso il fondo e scegliete la voce 'utf8mb4_general_ci', che ci permette di ospitare nel database caratteri internazionali (per esempio il cinese, giapponese, cirillico etc).
+
+Cliccate su Crea.
+
+A questo punto avete creato il database. Dobbiamo creare un utente che possa utilizzarlo.
+
+Sulla colonna di sinistra, cliccate il database che avete appena creato.
+
 
 
