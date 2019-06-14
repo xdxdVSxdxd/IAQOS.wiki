@@ -32,6 +32,8 @@ Alcuni comandi richiederanno di essere eseguiti "facendo le veci" dell'amministr
 
 Se vi dovete collegare al vostro server da una postazione remota, vi consigliamo di farlo utilizzando una connessione sicura e protetta dalla crittografia, come per esempio utilizzando il protocollo SSH. Per sapere come installare e configurare SSH sul proprio server, si possono consultare guide come [QUESTA](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-debian-9).
 
+## Il Web Server
+
 Per far funzionare IAQOS, avremo bisogno di un web server, come [Apache](https://httpd.apache.org/). Possiamo installarlo sul nostro server accedendo come root (il super utente amministratore), ed eseguendo il comando:
 
 `apt install apache2`
@@ -111,4 +113,57 @@ Salviamo con la solita combinazione di tasti CTRL-X o COMMAND-X.
 Abilitiamo il sito con il comando:
 
 `a2ensite iaqos.online.conf`
+
+## I Database
+
+IAQOS utilizza due database:
+
+* un database relazionale standard (noi usiamo MySQL)
+* un database di tipo noSQL, capace di trattare documenti JSON (noi usiamo MongoDB)
+
+Installiamo MySQL con il comando:
+
+`apt-get install mysql-server php-mysql`
+
+E poi assicuriamoci che la nostra installazione di MySQL rispetti gli standard di sicurezza attraverso il seguente comando, e interagendo con le domande che ci pone quando lo eseguiamo:
+
+`mysql_secure_installation`
+
+Proviamo ad entrare nel nostro database. Quando ci viene richiesta la password, usiamlo quella che abbiamo scelto nelle domande durante l'installazione.
+
+`mysql -u root -p`
+
+Installiamo MongoDB con i seguenti comandi:
+
+`apt install curl`
+
+`curl https://www.mongodb.org/static/pgp/server-4.0.asc | apt-key add -`
+
+`nano /etc/apt/sources.list.d/mongodb-org-4.0.list`
+
+`/etc/apt/sources.list.d/mongodb-org-4.0.list`
+
+`apt update`
+
+`apt-get install mongodb-org`
+
+## I linguaggi di programmazione
+
+IAQOS utilizza PHP e Python, che devono essere installati sul server e che devono essere collegati al web server.
+
+Installiamo PHP:
+
+`apt-get install php-common libapache2-mod-php php-cli`
+
+`service apache2 restart`
+
+`apt install phpmyadmin php-mbstring php-gettext`
+
+E poi installiamo Python:
+
+`apt-get -y upgrade`
+
+`apt-get install -y python3-pip`
+
+`apt-get install build-essential libssl-dev libffi-dev python-dev`
 
