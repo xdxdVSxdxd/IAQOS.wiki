@@ -166,12 +166,119 @@ Esempio:
 
 ### setactionindomain
 
+Imposta una azione su un dominio.
+
+Si indica un dominio e l'azione da attivarci sopra (per esempio una delle azioni disponibili con _getactionlist_
+
+Parametri:
+
+* domain
+* action
+* param1
+* param2
+
+Ogni tipo di azione ha parametri differenti. Per vedere come configurare i parametri delle varie azioni, [guardare questo esempio](https://github.com/xdxdVSxdxd/IAQOS/tree/master/IAQOS_Engine/iaqos-examples/examples_templates/set-action-on_domain)
+
+Per vedere cosa sono le Azioni, guardare [la pagina sul Wiki](https://github.com/xdxdVSxdxd/IAQOS/wiki/Le-Azioni).
+
+Esempio: 
+
+`https://iaqos.online/iaqos-engine/?q={    "name": "iaqos", "pwd": "12345678",  "domain": "testdomain", "function": "setactionindomain", "params" : [  "domain": "testdomain" , "action": "gan_image", "param1": "48", "param2": ""  ]  }`
+
 ### getdomainswithactionslist
+
+Restituisce la lista delle azioni attualmente configurate sui domini.
+
+Per vedere cosa sono le Azioni, guardare [la pagina sul Wiki](https://github.com/xdxdVSxdxd/IAQOS/wiki/Le-Azioni).
+
+Parametri:
+
+* nessuno
+
+Esempio: 
+
+`https://iaqos.online/iaqos-engine/?q={    "name": "iaqos", "pwd": "12345678z",  "domain": "", "function": "getdomainswithactionslist", "params" : [   ]  }`
 
 ### deactivateactionindomain
 
+Disattiva una azione in un dominio.
+
+Per vedere cosa sono le Azioni, guardare [la pagina sul Wiki](https://github.com/xdxdVSxdxd/IAQOS/wiki/Le-Azioni).
+
+Parametri:
+
+* domain
+
+Esempio: 
+
+`https://iaqos.online/iaqos-engine/?q={    "name": "iaqos", "pwd": "12345678z",  "domain": "", "function": "deactivateactionindomain", "params" : [  "domain": "testdomain" ]  }`
+
 ### addcontent
+
+Aggiunge un contenuto a un dominio.
+
+Parametri:
+
+* domain
+* content che è un qualsiasi contenuto rappresentabile con del testo, oppure una codifica BASE-64 di un contenuto multimediale (per esempio una immagine)
+* type il [mime-type](https://en.wikipedia.org/wiki/Media_type) del contenuto
+* label (opzionale: una etichetta da dare al contenuto)
+
+Esempio: 
+
+`https://iaqos.online/iaqos-engine/?q={    "name": "iaqos", "pwd": "12345678z",  "domain": "", "function": "addcontent", "params" : [  "domain": "testdomain", "content": "questo è un contenuto testuale", "type": "text/plain" , "label" : "questa è l'etichetta che do al testo" ]  }`
 
 ### getTEXTSnetwork
 
+Restituisce il network semantico del dominio.
+
+Un network semantico in  IAQOS è rappresentato attraverso una struttura JSON che descrive i nodi (gli elementi del network) e i link (i loro collegamenti e relazioni). 
+
+Viene rappresentato in JSON nel seguente modo:
+
+```JSON
+{
+    nodes: [
+        {
+            id:	"1",
+            domain: "test-domain",
+            name: "ricchezza",
+            weight: "8"
+        }
+        ...
+    ],
+    links: [
+        {
+            source: "132",
+            target: "75",
+            sourcename: "automobili",
+            targetname: "traffico",
+            weight: "4"
+        }
+        ...
+    ]
+}
+```
+
+__Nota__: i puntini di sospensione indicano che ci sono altri elementi negli array, dello stesso formato dei precedenti.
+
+Parametri:
+
+* nessuno, si indica solo il domain nella chiamata
+
+Esempio: 
+
+`https://iaqos.online/iaqos-engine/?q={    "name": "iaqos", "pwd": "12345678",  "domain": "testdomain", "function": "getTEXTSnetwork", "params" : [  ]  }`
+
 ### getKnowledgeAboutString
+
+Data una stringa di testo, restituisce cosa IAQOS sa su di essa.
+
+Parametri:
+
+* string , una  qualsiasi stringa di testo
+* limit (opzionale) per limitare i risultati a un certo numero, includendo solo i più rilevanti
+
+Esempio: 
+
+`https://iaqos.online/iaqos-engine/?q={"name": "iaqos", "pwd": "12345678","domain": "", "app": "", "function": "getKnowledgeAboutString", "params" : [  [ "string" , "cavolfiore"], [ "limit" , "50"]  ]  }`
