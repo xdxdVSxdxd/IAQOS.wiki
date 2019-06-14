@@ -52,3 +52,26 @@ __Nota__: i nomi dei domini non possono contenere spazi.
 
 # Come si invocano le funzioni di IAQOS
 
+Le funzioni di IAQOS si invocano con una chiamata HTTP di questo tipo:
+
+`http://[dominio o IP del server]/IAQOS_Engine/iaqos-engine/?q={    "name": "[nome utente]", "pwd": "[password]",  "domain": "[nome dominio]", "function": "[nome funzione]", "params" : [    ]  }`
+
+a __[dominio o IP del server]__ sostituiamo il dominio o l'indirizzo IP pubblico su cui abbiamo installato la nostra istanza di IAQOS.
+
+__Nota__: se avete configurato tutto come nella pagina  Installazione del Wiki, il resto del percorso dell'indirizzo sarà corretto: se, invece, avete modificato la struttura delle cartelle, dovete rispecchiarla anche nell'indirizzo.
+
+a __[nome utente]__ sostituiamo il nome utente di IAQOS che vogliamo utilizzare.
+
+a __[password]__ sostituiamo la password dell'utente di IAQOS che vogliamo utilizzare.
+
+__Nota__: se usiamo il protocollo HTTP, la password viaggerà in chiaro sulla rete. Questa è una falla di sicurezza. Se possibile, cerchiamo di installare una connessione protetta sui nostri server, e di usare il protocollo crittografato HTTPS. Per esempio, per installare HTTPS sul proprio server, si  può seguire [questa guida](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-18-04).
+
+Per esempio, se volessimo usare il dominio web 'iaqos.online', il nome utente 'iaqos' e la password '12345678' per invocare la funzione 'getdomainlist' per vedere quali domini esistono nella mia istanza di IAQOS, potremmo aprire il browser e digitare nella riga dell'indirizzo:
+
+`https://iaqos.online/IAQOS_Engine/iaqos-engine/?q={    "name": "iaqos", "pwd": "12345678",  "domain": "", "function": "getdomainlist", "params" : [    ]  }`
+
+Ci verrebbe restituito un documento JSON di questo tipo:
+
+```json
+{"token":{"token":"aaaaaaaaaaaa","role":"admin","name":"IAQOS"},"params":{"name":"IAQOS","pwd":"IAQOS","token":"","domain":"","function":"getdomainlist","params":[]},"result":{"domains":["test-domain","the-face-of-IAQOS","guerrilla","provaworkshop","IAQOS-guerrilla"]}}
+```
