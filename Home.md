@@ -2,5 +2,6 @@ Questo archivio di software contiene tutto il software che serve per installare 
 
 In questo wiki tratteremo:
 
-* [come installare IAQOS su un server](https://github.com/xdxdVSxdxd/IAQOS/wiki/Installazione) e
+* [come installare IAQOS su un server](https://github.com/xdxdVSxdxd/IAQOS/wiki/Installazione)
+* [come funziona IAQOS](https://github.com/xdxdVSxdxd/IAQOS/wiki/Funzionamento) e
 * la spiegazione di [alcuni esempi di utilizzo](https://github.com/xdxdVSxdxd/IAQOS/wiki/Esempi-d'uso)
