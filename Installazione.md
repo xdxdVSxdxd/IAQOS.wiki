@@ -76,3 +76,39 @@ Creiamo quindi la cartella web di IAQOS, e impostiamone i permessi di lettura e 
 
 `chmod -R 755 /var/www/iaqos.online`
 
+Creiamo un file HTML nella cartella, per poter testare l'installazione. Eseguiamo il comando:
+
+`nano /var/www/iaqos.online/html/index.html`
+
+Si aprirà un piccolo editor testuale: scriviamo qualcosa (per esempio "prova", o "viva IAQOS!") nel file, e poi premiamo CTRL-X (o  COMMAND-X se siete su Mac) per salvare. Rispondiamo "Y" o "S" alla richiesta di conferma.
+
+Con lo stesso editor, prepariamo un file di configurazione su Apache. (come dicevamo: per noi il file si chiama _iaqos.online.conf_ perché il nostro dominio di chiama iaqos.online. Se il vostro dominio si chiamasse "machebellaintelligenzaartificiale.net" editereste il file _machebellaintelligenzaartificiale.net.conf_, invece.
+
+Prepariamo il file con  questo comando:
+
+`nano /etc/apache2/sites-available/iaqos.online.conf`
+
+Nel file copiamo queste righe:
+
+`<VirtualHost *:80>`
+
+    `ServerAdmin info@iaqos.online`
+
+    `ServerName iaqos.online`
+
+    `ServerAlias www.iaqos.online`
+
+    `DocumentRoot /var/www/iaqos.online/html`
+
+    `ErrorLog ${APACHE_LOG_DIR}/error.log`
+
+    `CustomLog ${APACHE_LOG_DIR}/access.log combined`
+
+`</VirtualHost>`
+
+Salviamo con la solita combinazione di tasti CTRL-X o COMMAND-X.
+
+Abilitiamo il sito con il comando:
+
+`a2ensite iaqos.online.conf`
+
