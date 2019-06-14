@@ -73,5 +73,105 @@ Per esempio, se volessimo usare il dominio web 'iaqos.online', il nome utente 'i
 Ci verrebbe restituito un documento JSON di questo tipo:
 
 ```json
-{"token":{"token":"aaaaaaaaaaaa","role":"admin","name":"IAQOS"},"params":{"name":"IAQOS","pwd":"IAQOS","token":"","domain":"","function":"getdomainlist","params":[]},"result":{"domains":["test-domain","the-face-of-IAQOS","guerrilla","provaworkshop","IAQOS-guerrilla"]}}
+{"token":{"token":"aaaaaaaaaaaa","role":"admin","name":"IAQOS"},"params":{"name":"iaqos","pwd":"12345678","token":"","domain":"","function":"getdomainlist","params":[]},"result":{"domains":["test-domain","the-face-of-IAQOS","guerrilla","provaworkshop","IAQOS-guerrilla"]}}
 ```
+
+Come si può vedere:
+
+* viene generato un token 
+* ci viene restituita la nostra chiamata iniziale (per esempio potremmo usarla per visualizzare la richiesta originale all'utente, o per tenere traccia a quale chiamata ha risposto IAQOS, se ne ho fatta più d'una simultaneamente)
+* nel campo _results_ ci viene restituito il  risultato della nostra interazione, in questo caso un array JSON con l'elenco dei domini attivi su IAQOS
+
+Nell'interagire con IAQOS, si possono scambiare files di diversi tipi (immagini, testi, suoni, video). Basta inviarli in modalità [POST](https://en.wikipedia.org/wiki/POST_(HTTP)) sul server nella stessa chiamata: per esempio da una pagina web che contiene un modulo di caricamento file. ([guardare questo esempio](https://github.com/xdxdVSxdxd/IAQOS/tree/master/IAQOS_Engine/iaqos-examples/examples_templates/simple-image-upload))
+
+# Le Funzioni
+
+Ci sono funzioni che possono usare solo gli utenti amministratori (con ruolo _admin_), e altre che possono usare tutti.
+
+Tutte le funzioni ricevono parametri nell'array JSON _params_ che fa parte della richiesta.
+
+Nell'invocare le funzioni si può ogni volta fare l'autenticazione o includendo il token (nei rispettivi campi della richiesta, rispettivamente _name_  e _pwd_, oppure _token_)
+
+## Funzioni per amministratori
+
+### createuser
+
+Aggiunge un utente. 
+
+Parametri:
+
+* name
+* pwd
+* role
+
+Esempio: 
+
+`https://iaqos.online/iaqos-engine/?q={    "name": "iaqos", "pwd": "12345678z",  "domain": "", "function": "createuser", "params" : [  "name": "mariorossi" , "pwd": "1234556" , "role": "user"  ]  }`
+
+### updateuser
+
+Aggiorna un utente. 
+
+Parametri:
+
+* namefrom (il nome da modificare)
+* name
+* pwd
+* role
+
+Esempio: 
+
+`https://iaqos.online/iaqos-engine/?q={    "name": "iaqos", "pwd": "12345678z",  "domain": "", "function": "createuser", "params" : [  "namefrom": "mariorossi", "name": "mariorossi" , "pwd": "abcdefg" , "role": "user"  ]  }`
+
+
+### deleteuser
+
+Rimuove un utente. 
+
+Parametri:
+
+* name
+
+Esempio: 
+
+`https://iaqos.online/iaqos-engine/?q={    "name": "iaqos", "pwd": "12345678z",  "domain": "", "function": "createuser", "params" : [  "name": "mariorossi"  ]  }`
+
+## Funzioni per tutti gli utenti
+
+### getdomainlist
+
+Restituisce la lista dei domini attivi. 
+
+Parametri:
+
+* nessuno
+
+Esempio: 
+
+`https://iaqos.online/iaqos-engine/?q={    "name": "iaqos", "pwd": "12345678z",  "domain": "", "function": "getdomainlist", "params" : [    ]  }`
+
+### getactionlist
+
+Restituisce la lista delle possibili azioni configurabili sui domini. 
+
+Per vedere cosa sono le Azioni, guardare [la pagina sul Wiki](https://github.com/xdxdVSxdxd/IAQOS/wiki/Le-Azioni).
+
+Parametri:
+
+* nessuno
+
+Esempio: 
+
+`https://iaqos.online/iaqos-engine/?q={    "name": "iaqos", "pwd": "12345678z",  "domain": "", "function": "getactionlist", "params" : [   ]  }`
+
+### setactionindomain
+
+### getdomainswithactionslist
+
+### deactivateactionindomain
+
+### addcontent
+
+### getTEXTSnetwork
+
+### getKnowledgeAboutString
