@@ -343,4 +343,33 @@ Vi verranno elencati una serie di file che fanno riferimento all'istanza di Huma
 
 Ad esempio: se il nostro Human Ecosystems fosse all'indirizzo __http://www.qualcosa.com/strumenti/HEv3__ dovremmo sostituire tutte le occorrenze di __164.132.225.138/~SLO__ con __www.qualcosa.com/strumenti__.
 
+# Esecuzione automatica
+
+Per far sì che le funzionalità di IAQOS vengano eseguite automaticamente appena gli utenti le configurano, occorre configurare un [crontab](https://it.wikipedia.org/wiki/Crontab) per far sì che alcuni script in Python vengano eseguiti periodicamente.
+
+Dalla riga di comando digitare:
+
+`crontab -e`
+
+(la prima volta che si esegue, vi verrà richiesto di scegliere un editor: scegliete _nano_)
+
+Verrà aperto un file testuale di configurazione. In fondo al file aggiungere le seguenti righe:
+
+```
+0 * * * * cd /var/www/iaqos.online/html/IAQOS_Engine/iaqos-engine/ && python3 process_actions.py | bash >/dev/null 2>&1
+*/17 * * * * cd /var/www/iaqos.online/html/IAQOS_Engine/iaqos-engine/ && python3 process_data.py >/dev/null 2>&1
+```
+
+__Nota__: di nuovo, prestate particolare attenzione ai percorsi dei file; se avete configurato tutto come indicato nel wiki, saranno quelli dell'esempio; se avrete fatto qualche personalizzazione la riga di crontab va modificata per rispecchiare l'effettiva posizione dei file sul vostro server
+
+La prima riga indica che il comando viene eseguito al minuto 0 di ogni ora.
+
+La seconda riga indica che il comando viene eseguito ogni 17 minuti.
+
+È possibile scegliere altre temporizzazioni usando la sintassi di crontab (ad esempio si può utilizzare un [crontab generator](https://crontab-generator.org/) )
+
+__Nota__: è particolarmente importante tarare questi cicli temporali sulla capacità del proprio server. Se questi cicli fossero troppo brevi si rischierebbe di richiedere al server di avviare troppi processi contemporaneamente  (es: il precedente non è ancora finito e invoco quello successivo perché è scattato il timer). Questo può portare a errori di sistema (es: finisce la memoria). Se, al contrario, fossero troppo lunghi, si rischierebbe di allungare eccessivamente (e inutilmente) i tempi di  esecuzione.
+
+# FINE! 
+
 Salviamo tutto: abbiamo finito! :)
