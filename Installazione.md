@@ -38,10 +38,41 @@ Per far funzionare IAQOS, avremo bisogno di un web server, come [Apache](https:/
 
 Per evitare problemi di sicurezza, è bene installare un firewall, e configurarlo per accettare solo le connessioni esterne strettamente necessarie, ad esempio installando il software __[ufw](https://help.ubuntu.com/community/UFW)__. Eseguiamo quindi i seguenti comandi:
 
-`apt-get install ufw
-ufw app list
-ufw allow 'WWW'
-ufw allow 'SSH'
-ufw status
-ufw enable`
+`apt-get install ufw`
+
+possiamo vedere quali tipi di connessioni sono abilitate tramite il seguente comando:
+
+`ufw app list`
+
+(inizialmente dovrebbe essere una lista vuota)
+
+Consentiamo l'accesso web (WWW) e con la console protetta (SSH)
+
+`ufw allow 'WWW'`
+
+`ufw allow 'SSH'`
+
+Infine controlliamo lo stato del firewall e facciamolo partire:
+
+`ufw status`
+
+`ufw enable`
+
+Vediamo lo status del nostro web server Apache:
+
+`systemctl status apache2`
+
+A questo punto, occorre creare la struttura delle cartelle di IAQOS, per permettere al web server di farcele vedere. Nei sistemi linux, i file serviti dal web server si trovano nella cartella __/var/www__.
+
+Nel seguito, dovremo configurare il nostro web server per reagire alle chiamate indirizzate al nostro dominio web.
+
+Noi abbiamo utilizzato il dominio "iaqos.online". Voi ne avrete un altro. _**Nel seguito, quindi, dovunque trovate "iaqos.online" nei comandi e nelle configurazioni, sostituitelo col nome del vostro dominio**_.
+
+Creiamo quindi la cartella web di IAQOS, e impostiamone i permessi di lettura e scrittura:
+
+`mkdir -p /var/www/iaqos.online/html`
+
+`chown -R $USER:$USER /var/www/iaqos.online/html`
+
+`chmod -R 755 /var/www/iaqos.online`
 
