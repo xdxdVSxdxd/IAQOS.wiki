@@ -1,6 +1,0 @@
-Questo archivio di software contiene tutto il software che serve per installare e condurre una istanza di IAQOS su un proprio server, oltre ad alcuni esempi di utilizzo.
-
-In questo wiki tratteremo:
-
-* [come installare IAQOS su un server]() e
-* la spiegazione di [alcuni esempi di utilizzo]()
