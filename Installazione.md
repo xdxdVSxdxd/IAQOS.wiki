@@ -260,25 +260,87 @@ e poi possiamo ripulire un po' le cartelle dai file che non ci servono più e im
 
 `chown -R www-data:www-data IAQOS_Engine`
 
-A questo punto non ci rimane che creare il database di IAQOS sul MySQL. Per farlo, è possibile usare lo strumento __phpmyadmin__ che abbiamo installato nei passi precedenti.
+A questo punto non ci rimane che creare il database di IAQOS sul MySQL.
 
-Aprire un browser e usarlo per andare sul sito 
+Durante l'installazione di MySQL il software vi avrà chiesto di scegliere almeno un nome utente e una password: inseriteli in questa schermata di login. Per semplicità di esposizione, nel seguito useremo 'admin' come nome utente e '12345' come password, voi usate quelli che avete impostato.
 
-`[dominio]/phpmyadmin`
+Dalla riga di comando, digitate il comando:
 
-dove [dominio] è il dominio o l'indirizzo IP pubblico associato al vostro server. Per esempio noi usiamo "iaqos.online".
+`mysql`
 
-Vi si presenterà una schermata di login. Durante l'installazione di MySQL il software vi avrà chiesto di scegliere almeno un nome utente e una password: inseriteli in questa schermata di login. Per semplicità di esposizione, nel seguito useremo 'admin' come nome utente e '12345' come password, voi usate quelli che avete impostato.
+Vi ritroverete sul prompt dei comandi del database.
 
-Nella schermata iniziale di phpmyadmin, cliccate sotto l'icona Home (la casetta) proprio sotto la scritta PhpMyAdmin sulla colonna di sinistra. Poi, nella parte destra, sulla barra dei menu, cliccate su __Database__.
+Digitate il comando:
 
-In questa sezione, cliccate sul comando "Crea Database". Vi verrà chiesto un nome del database (per esempio 'iaqosdb') e una codifica dei caratteri: dalla lista, andate verso il fondo e scegliete la voce 'utf8mb4_general_ci', che ci permette di ospitare nel database caratteri internazionali (per esempio il cinese, giapponese, cirillico etc).
+`create database iaqos;`
 
-Cliccate su Crea.
+Ora dobbiamo creare un utente per il database:
 
-A questo punto avete creato il database. Dobbiamo creare un utente che possa utilizzarlo.
+`grant all privileges on iaqos.* to '[utente]'@'localhost' identified by '[password]';`
 
-Sulla colonna di sinistra, cliccate il database che avete appena creato.
+Dove al posto di [utente] e [password] dobbiamo sostituire il nome utente e la password che vogliamo creare.
+
+Ora possiamo indicare a MySQL che vogliamo utilizzare il database che abbiamo appena creato:
+
+`use iaqos;`
+
+Ora abbiamo tutti gli elementi necessari per importare il database, attraverso il file __iaqosdb.sql__ che è nella cartella __database__ dei file che abbiamo appena scaricato:
+
+`\. iaqosdb.sq`
+
+(potrebbe essere necessario indicare il percorso nel file system per arrivare al file, a meno che non vi siate posizionati nella sua stessa cartella prima di aver eseguito il comando mysql).
+
+Ora abbiamo tutti gli elementi necessari.
+
+Usciamo da mysql con:
+
+`exit`
+
+e cancelliamo il file e la cartella con l'import del database:
+
+`rm -r database`
 
 
+# Configurazione
 
+Per configurare IAQOS ci occorre semplicemente indicare nel file di configurazione le coordinate del database.
+
+Il file di configurazione si trova nella cartella __iaqos-engine__ e si chiama __configuration.ini__.
+
+Il file contiene le seguenti configurazioni:
+
+`[default]`
+
+`DB_NAME = "[DATABASE NAME]"`
+
+`DB_USER = "[DATABASE USER]"`
+
+`DB_PWD = "[DATABASE PASSWORD]"`
+
+`DB_HOST = "[DATABASE HOST]"`
+
+`TOKENEXPIRYINTERVAL = "2 HOUR"`
+
+`ADMIN_ROLE = "admin"`
+
+`USER_ROLE = "user"`
+
+`DOMAINS_DIR = "./domains/"`
+
+Nel file sostituiamo a [DATABASE NAME] il nome del database che abbiamo creato, a [DATABASE USER] e [DATABASE PASSWORD] il nome utente e la password che abbiamo appena creato con il comando grant, a [DATABASE HOST] l'indirizzo del database: se abbiamo una configurazione semplice, con  solo un server, possiamo metterci __localhost__.
+
+Manca solo di configurare il collegamento con lo Human Ecosystem che avete installato nei passi precedenti. Non utilizzate quello degli esempi, che non  è configurato per le diverse installazioni e, quindi, non funzionerà per voi.
+
+Dalla riga di comando, spostatevi nella cartella web di IAQOS:
+
+`cd /var/www/iaqos.online/html`
+
+Ora digitate questo comando:
+
+`grep -rnw '.' -e '164.132.225.138/~SLO'`
+
+Vi verranno elencati una serie di file che fanno riferimento all'istanza di Human Ecosystems. Dovete editare questi file (come abbiamo visto prima, con __nano__ per avere un editor di testo, o con l'editor che preferite) e sostituire a __164.132.225.138/~SLO__ l'indirizzo web e la cartella che puntano alla vostra istanza di Human Ecosystems.
+
+Ad esempio: se il nostro Human Ecosystems fosse all'indirizzo __http://www.qualcosa.com/strumenti/HEv3__ dovremmo sostituire tutte le occorrenze di __164.132.225.138/~SLO__ con __www.qualcosa.com/strumenti__.
+
+Salviamo tutto: abbiamo finito! :)
