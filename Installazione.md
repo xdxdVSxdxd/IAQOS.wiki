@@ -167,3 +167,63 @@ E poi installiamo Python:
 
 `apt-get install build-essential libssl-dev libffi-dev python-dev`
 
+## Il Machine / Deep Learning
+
+IAQOS utilizza:
+
+* [Tensorflow](https://www.tensorflow.org/)
+* [Keras](https://keras.io/) (che si appoggia a Tensorflow)
+* alcune componenti di AI che sono incluse nella piattaforma [Human Ecosystems v3](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/wiki/Install-Config), per esempio sulla parte di Natural Language Processing, che ci permette di operare in 54 lingue
+
+Per questo, dobbiamo:
+
+* [installare uno Human Ecosystem seguendo le indicazioni del wiki](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/wiki/Install-Config)
+* e dopo installare Tensorflow e Keras
+
+Per installare Tensorflow e Keras:
+
+`pip3 install keras`
+
+Per collegare il tutto al web server, occorre che Apache possa eseguire i file Python, con l'interfaccia CGI, che installeremo attraverso i seguenti comandi (installiamo anche alcune altre librerie di utilità):
+
+`pip3 install bottle`
+
+`a2enmod cgi`
+
+`pip3 install tqdm`
+
+`pip3 install opencv-python`
+
+`pip3 install Pillow`
+
+`pip3 install matplotlib`
+
+`pip3 install mysql-connector`
+
+`pip3 install nltk`
+
+`apt install default-libmysqlclient-dev`
+
+`pip3 install pattern`
+
+`apt-get install sendmail`
+
+Dalla riga di comando, eseguire:
+
+`python3`
+
+Dal prompt di Python, eseguire:
+
+`import nltk`
+
+`nltk.download()`
+
+A questo punto ci viene chiesto di scaricare alcuni dataset di esempio, per poter fare delle prove con il machine learning. Facciamolo, scegliendo i dataset:
+
+* punkt
+* stopwords
+* averaged_perceptron_tagger
+
+_(corrispondono alla lettera D)_
+
+
