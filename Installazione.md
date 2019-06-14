@@ -22,7 +22,9 @@ Per prima cosa, assicuriamoci di avere i software di base nella loro versione pi
 
 Dalla riga di comando, eseguite:
 
-``apt-get update
+`apt-get update`
+
+
 apt-get install sudo
 usermod -a -G sudo demo
 nano /etc/ssh/sshd_config
