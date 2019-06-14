@@ -24,7 +24,12 @@ Dalla riga di comando, eseguite:
 
 `apt-get update`
 
+Alcuni comandi richiederanno di essere eseguiti "facendo le veci" dell'amministratore di sistema. Per questo useremo il comando "sudo" (che sta per SuperUser Do). In alcune installazioni, per motivi di sicurezza, il comando sudo non è installato di default. Se questo fosse il vostro caso, installatelo con i seguenti comandi:
 
-apt-get install sudo
-usermod -a -G sudo demo
+`apt-get install sudo`
+`usermod -a -G sudo demo`
+
+Se vi dovete collegare al vostro server da una postazione remota, vi consigliamo di farlo utilizzando una connessione sicura e protetta dalla crittografia, come per esempio utilizzando il protocollo SSH. Per sapere come installare e configurare SSH sul proprio server, si possono consultare guide come [QUESTA](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-debian-9).
+
+
 nano /etc/ssh/sshd_config
