@@ -1,0 +1,1 @@
+Le Azioni sono le particolari funzionalità di machine learning, deep learning e analisi di linguaggio naturale che si possono attivare sui vari domini.
