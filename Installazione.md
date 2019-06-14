@@ -27,9 +27,21 @@ Dalla riga di comando, eseguite:
 Alcuni comandi richiederanno di essere eseguiti "facendo le veci" dell'amministratore di sistema. Per questo useremo il comando "sudo" (che sta per SuperUser Do). In alcune installazioni, per motivi di sicurezza, il comando sudo non è installato di default. Se questo fosse il vostro caso, installatelo con i seguenti comandi:
 
 `apt-get install sudo`
+
 `usermod -a -G sudo demo`
 
 Se vi dovete collegare al vostro server da una postazione remota, vi consigliamo di farlo utilizzando una connessione sicura e protetta dalla crittografia, come per esempio utilizzando il protocollo SSH. Per sapere come installare e configurare SSH sul proprio server, si possono consultare guide come [QUESTA](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-debian-9).
 
+Per far funzionare IAQOS, avremo bisogno di un web server, come [Apache](https://httpd.apache.org/). Possiamo installarlo sul nostro server accedendo come root (il super utente amministratore), ed eseguendo il comando:
 
-nano /etc/ssh/sshd_config
+`apt install apache2`
+
+Per evitare problemi di sicurezza, è bene installare un firewall, e configurarlo per accettare solo le connessioni esterne strettamente necessarie, ad esempio installando il software __[ufw](https://help.ubuntu.com/community/UFW)__. Eseguiamo quindi i seguenti comandi:
+
+`apt-get install ufw
+ufw app list
+ufw allow 'WWW'
+ufw allow 'SSH'
+ufw status
+ufw enable`
+
