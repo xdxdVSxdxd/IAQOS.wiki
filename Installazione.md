@@ -14,3 +14,15 @@ Per quanto riguarda le caratteristiche del server, per assicurare che IAQOS funz
   * 512 GB di spazio di archiviazione SSD (Solid State Drive), per ospitare i file di sistema
   * 2 TB di spazio di archiviazione standard, per i contenuti
 
+# Installazione
+
+Accendete il vostro server. Se serve, installate il sistema operativo (noi abbiamo usato un Debian nella sua versione più recente, che può essere scaricato [QUI](https://www.debian.org/distrib/)), riavviate e aprite un terminale per accedere alla riga di comando del sistema operativo.
+
+Per prima cosa, assicuriamoci di avere i software di base nella loro versione più aggiornata.
+
+Dalla riga di comando, eseguite:
+
+``apt-get update
+apt-get install sudo
+usermod -a -G sudo demo
+nano /etc/ssh/sshd_config
